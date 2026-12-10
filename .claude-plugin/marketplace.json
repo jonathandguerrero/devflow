@@ -1,0 +1,16 @@
+{
+  "name": "jonathan-devflow",
+  "owner": {
+    "name": "Jonathan"
+  },
+  "metadata": {
+    "description": "Marketplace personal con el plugin devflow"
+  },
+  "plugins": [
+    {
+      "name": "devflow",
+      "source": "./",
+      "description": "Flujo plan → implementación → revisión que orquesta EGM, Superpowers, Ponytail y code-review"
+    }
+  ]
+}

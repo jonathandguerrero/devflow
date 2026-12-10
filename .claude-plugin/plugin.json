@@ -1,0 +1,34 @@
+{
+  "name": "devflow",
+  "displayName": "devflow",
+  "version": "0.1.0",
+  "description": "Flujo de desarrollo personal: diseño con EGM, implementación con Superpowers + Ponytail, cierre con drift report y /code-review. Incluye hooks de calidad para Python y TypeScript.",
+  "author": {
+    "name": "Jonathan"
+  },
+  "license": "MIT",
+  "keywords": [
+    "workflow",
+    "egm",
+    "superpowers",
+    "ponytail",
+    "code-review",
+    "tdd"
+  ],
+  "userConfig": {
+    "stop_checks": {
+      "type": "boolean",
+      "title": "Checks al terminar",
+      "description": "Correr typecheck y tests de lo modificado cada vez que Claude termina un turno con cambios sin commitear",
+      "default": true
+    },
+    "edit_checks": {
+      "type": "boolean",
+      "title": "Lint al editar",
+      "description": "Correr ruff / eslint sobre cada archivo que Claude edita",
+      "default": true
+    }
+  },
+  "repository": "https://github.com/jonathandguerrero/devflow",
+  "homepage": "https://github.com/jonathandguerrero/devflow"
+}
