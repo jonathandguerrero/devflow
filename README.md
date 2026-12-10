@@ -1,30 +1,30 @@
 # devflow
 
-Mi flujo de desarrollo para Claude Code. No reimplementa nada: orquesta cuatro plugins de la
-comunidad y decide cuál es dueño de cada fase, con hooks que verifican calidad en Python y TypeScript.
+My development workflow for Claude Code. It doesn't reimplement anything: it orchestrates four
+community plugins, decides which one owns each phase, and adds quality hooks for Python and TypeScript.
 
 ```
-1. DISEÑO          EGM: brainstorm → draft → review (contexto limpio) → resolve → spec aprobada
-                   Ponytail apagado
-2. PLAN            Superpowers writing-plans sobre la spec (cada tarea cita su sección de la spec)
-                   + revisión del plan con EGM review-loop
-3. IMPLEMENTACIÓN  Superpowers: worktree + TDD + un subagente por tarea, Ponytail encendido
-                   Revisión por tarea: cumplimiento de spec → calidad → sobreingeniería (/ponytail-review)
-4. CIERRE          verificación → /egm:egm-drift-report → /ponytail:ponytail-debt → PR listo (no draft)
-5. REVISIÓN PR     /code-review → correcciones → merge con aprobación
+1. DESIGN      EGM: brainstorm → draft → review (fresh context) → resolve → approved spec
+               Ponytail off
+2. PLAN        Superpowers writing-plans on the spec (every task cites its spec section)
+               + plan review with EGM review-loop
+3. BUILD       Superpowers: worktree + TDD + one subagent per task, Ponytail on
+               Per-task review: spec compliance → code quality → over-engineering (/ponytail-review)
+4. CLOSE       verification → /egm:egm-drift-report → /ponytail:ponytail-debt → PR ready (not draft)
+5. PR REVIEW   /code-review → fixes → merge on approval
 ```
 
-## Instalación (en cada computador)
+## Install (on each computer)
 
-Requisitos: Claude Code, `git`, `python3` (los hooks son Python sin dependencias).
+Requirements: Claude Code, `git`, `python3` (the hooks are dependency-free Python).
 
 ```bash
 git clone https://github.com/jonathandguerrero/devflow.git
 cd devflow
-bash install.sh jonathandguerrero/devflow
+bash install.sh
 ```
 
-O a mano, dentro de Claude Code:
+Or manually, inside Claude Code:
 
 ```
 /plugin marketplace add google/elephant-goldfish-model
@@ -37,53 +37,53 @@ O a mano, dentro de Claude Code:
 /plugin install devflow@jonathan-devflow
 ```
 
-Después: sesión nueva y `/devflow:doctor`.
+Then start a new session and run `/devflow:doctor`.
 
-## Uso
+## Usage
 
-| Comando | Qué hace |
+| Command | What it does |
 |---|---|
-| `/devflow:devflow` | Punto de entrada. Elige la ruta (trivial / small / feature) y retoma trabajo en curso. También se activa solo cuando pides construir algo |
-| `/devflow:design` | Fase 1 con EGM |
-| `/devflow:plan` | Fase 2 con Superpowers |
-| `/devflow:build` | Fase 3 con Superpowers + Ponytail |
-| `/devflow:ship` | Fases 4 y 5: drift, deuda, PR y /code-review |
-| `/devflow:doctor` | Verifica dependencias y herramientas locales |
+| `/devflow:devflow` | Entry point. Picks the route (trivial / small / feature) and resumes work in progress. Also triggers on its own when you ask to build something |
+| `/devflow:design` | Phase 1 with EGM |
+| `/devflow:plan` | Phase 2 with Superpowers |
+| `/devflow:build` | Phase 3 with Superpowers + Ponytail |
+| `/devflow:ship` | Phases 4 and 5: drift, debt, PR and /code-review |
+| `/devflow:doctor` | Checks dependencies and local tools |
 
-Cada feature deja en el proyecto:
+Each feature leaves these files in the project:
 
 ```
-docs/designs/<slug>.md        spec aprobada (EGM)
-docs/plans/<slug>.plan.md     plan (Superpowers)
-docs/devflow/<slug>.md        tracker de fases, decisiones y registro de atajos
+docs/designs/<slug>.md        approved spec (EGM)
+docs/plans/<slug>.plan.md     implementation plan (Superpowers)
+docs/devflow/<slug>.md        phase tracker, decisions and shortcut ledger
 ```
 
-El tracker es lo que permite retomar el trabajo en otra sesión o en otro computador: el hook de
-inicio de sesión detecta los trackers con `status: in-progress` y se los recuerda a Claude.
+The tracker is what lets you resume work in another session or on another computer: the
+session-start hook finds trackers with `status: in-progress` and reminds Claude about them.
 
 ## Hooks
 
-| Evento | Qué corre | Si falla |
+| Event | What runs | On failure |
 |---|---|---|
-| SessionStart | Inyecta las reglas de propiedad de fases y lista el trabajo en curso | — |
-| PostToolUse (Write/Edit) | `ruff check` en `.py`; biome o eslint del proyecto en `.ts/.tsx/.js` | Claude ve el error y lo corrige |
-| Stop | Sobre los archivos sin commitear: `ruff` + `pytest -x`; `tsc --noEmit` + `vitest related` | Bloquea el cierre del turno una vez con la salida |
+| SessionStart | Injects the phase-ownership rules and lists work in progress | — |
+| PostToolUse (Write/Edit) | `ruff check` on `.py`; the project's biome or eslint on `.ts/.tsx/.js` | Claude sees the error and fixes it |
+| Stop | On uncommitted files: `ruff` + `pytest -x`; `tsc --noEmit` + `vitest related` | Blocks the end of the turn once, with the output |
 
-Las herramientas que no estén instaladas se saltan sin error. Ambos checks se pueden apagar en
-`/config` (opciones `stop_checks` y `edit_checks` del plugin).
+Tools that aren't installed are skipped without error. Both checks can be turned off in
+`/config` (the plugin's `stop_checks` and `edit_checks` options).
 
-## Mantenimiento
+## Maintenance
 
-- **Los nombres de comandos de otros plugins viven solo en** `skills/devflow/references/tools.md`.
-  Si un plugin renombra algo, se arregla ahí.
-- **Versiones:** sube `version` en `.claude-plugin/plugin.json`, anota el cambio en `CHANGELOG.md`
-  y crea el tag `devflow--v<versión>` (`claude plugin tag --push` desde la raíz).
-  En otro computador: `claude plugin marketplace update jonathan-devflow` y `/reload-plugins`.
-- **Desarrollo local:** `claude --plugin-dir .` carga esta copia sin instalarla;
-  `claude plugin validate .` valida manifiestos.
+- **Other plugins' command names live only in** `skills/devflow/references/tools.md`.
+  If a plugin renames something, fix it there.
+- **Versions:** bump `version` in `.claude-plugin/plugin.json`, note the change in `CHANGELOG.md`,
+  and create the tag `devflow--v<version>` (`claude plugin tag --push` from the repo root).
+  On another computer: `claude plugin marketplace update jonathan-devflow`, then `/reload-plugins`.
+- **Local development:** `claude --plugin-dir .` loads this copy without installing it;
+  `claude plugin validate .` validates the manifests.
 
-## Por qué las dependencias no van en `plugin.json`
+## Why dependencies aren't declared in `plugin.json`
 
-Claude Code permite declarar `dependencies` entre marketplaces, pero si una no se puede resolver
-el plugin entero deja de cargar. Por eso `install.sh` instala las dependencias y `/devflow:doctor`
-las verifica, sin bloquear devflow.
+Claude Code supports cross-marketplace `dependencies`, but if one can't be resolved the whole
+plugin stops loading. So `install.sh` installs the dependencies and `/devflow:doctor` checks
+them, without blocking devflow.

@@ -28,6 +28,6 @@ Command names: `${CLAUDE_PLUGIN_ROOT}/skills/devflow/references/tools.md`.
 
 ## Gate
 
-Summarize in ≤ 8 lines: goal, scope in/out, key decisions, open risks. Ask:
-"¿Apruebas la spec para pasar a planeación?" On yes: tick phase 1 in the tracker and invoke
+Summarize in ≤ 8 lines: goal, scope in/out, key decisions, open risks. Ask the
+user to approve the spec before moving to planning. On yes: tick phase 1 in the tracker and invoke
 `/devflow:plan`. On no: loop back to the step the user points at.

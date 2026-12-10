@@ -2,7 +2,7 @@
 
 ## 0.1.0 — 2026-12-10
 
-- Primera versión.
+- First release.
 - Skills: `devflow` (orquestador), `design`, `plan`, `build`, `ship`, `doctor`.
-- Hooks: reglas al iniciar sesión, lint al editar (Python/TS), typecheck + tests al terminar.
-- Orquesta: EGM, Superpowers, Ponytail, code-review (nombres en `skills/devflow/references/tools.md`).
+- Hooks: rules at session start, lint on edit (Python/TS), typecheck + tests before stopping.
+- Orchestrates: EGM, Superpowers, Ponytail, code-review (names in `skills/devflow/references/tools.md`).

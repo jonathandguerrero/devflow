@@ -7,13 +7,13 @@ set -uo pipefail
 
 DEVFLOW_SOURCE="${1:-jonathandguerrero/devflow}"
 if [[ -z "$DEVFLOW_SOURCE" ]]; then
-  echo "Uso: bash install.sh <usuario-github>/devflow   (o una ruta local al repo)" >&2
+  echo "Usage: bash install.sh [<github-user>/devflow | local path to the repo]" >&2
   exit 1
 fi
-command -v claude >/dev/null || { echo "No encuentro el comando 'claude' en el PATH." >&2; exit 1; }
+command -v claude >/dev/null || { echo "'claude' command not found on PATH." >&2; exit 1; }
 
 step() { printf '\n▸ %s\n' "$*"; }
-try() { "$@" || echo "  (ya estaba o falló — revisa el mensaje de arriba)"; }
+try() { "$@" || echo "  (already present or failed — check the message above)"; }
 
 step "Marketplaces"
 try claude plugin marketplace add anthropics/claude-plugins-official
@@ -28,11 +28,11 @@ try claude plugin install egm@egm
 try claude plugin install ponytail@ponytail
 try claude plugin install devflow@jonathan-devflow
 
-step "Estado"
+step "Status"
 claude plugin list
 
 cat <<'MSG'
 
-Listo. Abre una sesión nueva de Claude Code y corre /devflow:doctor para verificar.
-Herramientas opcionales que usan los hooks: ruff, pytest, gh (y tsc / eslint / vitest en cada proyecto TS).
+Done. Start a new Claude Code session and run /devflow:doctor to verify.
+Optional tools used by the hooks: ruff, pytest, gh (and tsc / eslint / vitest in each TS project).
 MSG

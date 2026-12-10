@@ -30,5 +30,5 @@ Require an approved spec at `docs/designs/<slug>.md`. If it doesn't exist, stop 
 ## Gate
 
 Show: number of tasks, the uncovered-spec list (should be empty), and any review findings left
-open. Ask: "¿Apruebas el plan para empezar la implementación?" On yes: tick phase 2 in the
+open. Ask the user to approve the plan before starting implementation. On yes: tick phase 2 in the
 tracker and invoke `/devflow:build`.

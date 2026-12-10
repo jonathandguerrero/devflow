@@ -2,7 +2,7 @@
   "name": "devflow",
   "displayName": "devflow",
   "version": "0.1.0",
-  "description": "Flujo de desarrollo personal: diseño con EGM, implementación con Superpowers + Ponytail, cierre con drift report y /code-review. Incluye hooks de calidad para Python y TypeScript.",
+  "description": "Personal dev workflow: design with EGM, build with Superpowers + Ponytail, close with drift report and /code-review. Includes quality hooks for Python and TypeScript.",
   "author": {
     "name": "Jonathan"
   },
@@ -18,14 +18,14 @@
   "userConfig": {
     "stop_checks": {
       "type": "boolean",
-      "title": "Checks al terminar",
-      "description": "Correr typecheck y tests de lo modificado cada vez que Claude termina un turno con cambios sin commitear",
+      "title": "Checks before stopping",
+      "description": "Run typecheck and tests on changed files whenever Claude ends a turn with uncommitted changes",
       "default": true
     },
     "edit_checks": {
       "type": "boolean",
-      "title": "Lint al editar",
-      "description": "Correr ruff / eslint sobre cada archivo que Claude edita",
+      "title": "Lint on edit",
+      "description": "Run ruff / eslint on every file Claude edits",
       "default": true
     }
   },

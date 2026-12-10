@@ -4,13 +4,13 @@
     "name": "Jonathan"
   },
   "metadata": {
-    "description": "Marketplace personal con el plugin devflow"
+    "description": "Personal marketplace for the devflow plugin"
   },
   "plugins": [
     {
       "name": "devflow",
       "source": "./",
-      "description": "Flujo plan → implementación → revisión que orquesta EGM, Superpowers, Ponytail y code-review"
+      "description": "Plan → build → review workflow orchestrating EGM, Superpowers, Ponytail and code-review"
     }
   ]
 }
